@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f0f0f; color: white; text-align: center; padding: 20px; }
+        .container { background: #1a1a1a; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { color: #ff0000; margin-bottom: 10px; }
+        input { width: 90%; padding: 15px; border-radius: 10px; border: 2px solid #333; margin: 20px 0; background: #000; color: white; font-size: 16px; }
+        input:focus { border-color: #ff0000; outline: none; }
+        button { background: #ff0000; color: white; border: none; padding: 15px; border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; transition: 0.3s; }
+        button:active { transform: scale(0.98); }
+        .hint { font-size: 12px; color: #aaa; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>YT Playlist Downloader</h2>
+        <p>Playlist linkini aşağıya daxil edin:</p>
+        <input type="text" id="url" placeholder="https://youtube.com/playlist?list=...">
+        <button onclick="send()">Yükləməni Başlat</button>
+        <p class="hint">Qeyd: Çox uzun playlistlərin yüklənməsi vaxt ala bilər.</p>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        function send() {
+            let val = document.getElementById('url').value;
+            if (val.includes('list=')) {
+                tg.sendData(val);
+                tg.close();
+            } else {
+                alert("Zəhmət olmasa düzgün playlist linki yazın!");
+            }
+        }
+    </script>
+</body>
+</html>
